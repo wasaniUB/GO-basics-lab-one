@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"sort"
 )
 
 // part-1
@@ -70,6 +71,82 @@ func FilterPositive(numbers []int) []int {
 	return positive
 }
 
+//bonus
+
+func Median(numbers []float64) (float64, error) {
+	if len(numbers) == 0 {
+		return 0, fmt.Errorf("cannot calculate median of empty slice")
+	}
+
+	sorted := make([]float64, len(numbers))
+	copy(sorted, numbers)
+	sort.Float64s(sorted)
+
+	mid := len(sorted) / 2
+
+	if len(sorted)%2 == 0 {
+		return (sorted[mid-1] + sorted[mid]) / 2, nil
+	} else {
+		return sorted[mid], nil
+	}
+}
+
 func main() {
+
+	fmt.Println("Celsius to Fahrenheit:")
+	celsius := []float64{0, 25, 100, -10, 37.5}
+
+	for _, c := range celsius {
+		f, err := CelsiusToFahrenheit(c)
+		if err != nil {
+			fmt.Printf("Error: %v", err)
+		} else {
+			fmt.Printf("%.2f°C = %.2f°F\n", c, f)
+		}
+	}
+
+	fmt.Println("\nFahrenheit to Celsius:")
+	fahrenheit := []float64{32, 77, 212, 14, 99.5}
+
+	for _, f := range fahrenheit {
+		c, err := FahrenheitToCelsius(f)
+		if err != nil {
+			fmt.Printf("Error: %v", err)
+		} else {
+			fmt.Printf("%.2f°F = %.2f°C\n", f, c)
+		}
+	}
+
+	numbers := []int{-5, 200, -1123, 2000, 2001, -2002, -3, 2003, 2004, 2005, 2006, 2007, 2008, -2009, 2010, 1, -33, 6, 7}
+	fmt.Printf("\nStatistics for %v \n", numbers)
+
+	floatNums := []float64{}
+	for _, v := range numbers {
+		floatNums = append(floatNums, float64(v))
+	}
+
+	avg, err := Average(floatNums)
+	if err != nil {
+		fmt.Println("Average error:", err)
+	} else {
+		fmt.Printf("Average: %.2f\n", avg)
+	}
+
+	min, max, err := FindMinMax(numbers)
+	if err != nil {
+		fmt.Println("Min/Max error:", err)
+	} else {
+		fmt.Printf("Min: %d, Max: %d\n", min, max)
+	}
+
+	positives := FilterPositive(numbers)
+	fmt.Printf("Positive numbers: %v\n", positives)
+
+	median, err := Median(floatNums)
+	if err != nil {
+		fmt.Println("Median error:", err)
+	} else {
+		fmt.Printf("Median: %.2f\n", median)
+	}
 
 }

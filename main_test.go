@@ -148,3 +148,32 @@ func TestFilterPositive(t *testing.T) {
 		}
 	}
 }
+
+// bonus
+func TestMedian(t *testing.T) {
+	tests := []struct {
+		input    []float64
+		expected float64
+		hasError bool
+	}{
+		{[]float64{3, 1, 2}, 2.0, false},
+		{[]float64{4, 1, 3, 2}, 2.5, false},
+		{[]float64{}, 0, true},
+	}
+
+	for _, test := range tests {
+		result, err := Median(test.input)
+
+		if test.hasError {
+			if err == nil {
+				t.Errorf("Expected error for input %v, got nil", test.input)
+			}
+		} else {
+			if err != nil {
+				t.Errorf("Unexpected error for input %v: %v", test.input, err)
+			} else if result != test.expected {
+				t.Errorf("Expected %.2f, got %.2f", test.expected, result)
+			}
+		}
+	}
+}
